@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portafolio — PANDA</title>
+  <meta name="description" content="Portafolio personal — Proyectos, habilidades y contacto." />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="#">
+        <div class="logo">TN</div>
+        <div>
+          <div style="font-weight:700">PANDA</div>
+          <div class="muted" style="font-size:13px">Desarrollador · Diseñador · Creador</div>
+        </div>
+      </a>
+
+      <nav>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#sobre">Sobre mí</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </header>
+
+    <main>
+      <div>
+        <section class="hero">
+          <div class="hero-row">
+            <div class="avatar">TN</div>
+            <div>
+              <h1>Hola, soy <span style="color:var(--accent)">AUGUSTO MORI</span></h1>
+              <p class="muted">Construyo productos digitales, automatizaciones y proyectos con IA. Me encanta transformar ideas en código limpio y visualmente agradable.</p>
+
+              <div class="cta">
+                <a class="btn" href="#contacto">Contrátame</a>
+                <a class="btn ghost" href="#proyectos">Ver proyectos</a>
+              </div>
+            </div>
+          </div>
+
+          <section id="proyectos">
+            <h2>Proyectos destacados</h2>
+            <div class="projects">
+              <article class="card">
+                <h3>Proyecto 1 — Nombre</h3>
+                <p>Breve descripción del proyecto. Tech: HTML, CSS, JS.</p>
+                <span class="tag">Web</span>
+              </article>
+
+              <article class="card">
+                <h3>Proyecto 2 — Nombre</h3>
+                <p>Breve descripción del proyecto. Tech: Python, Flask.</p>
+                <span class="tag">Backend</span>
+              </article>
+
+              <article class="card">
+                <h3>Proyecto 3 — Nombre</h3>
+                <p>Breve descripción del proyecto. Tech: ML, TensorFlow.</p>
+                <span class="tag">IA</span>
+              </article>
+
+              <article class="card">
+                <h3>Proyecto 4 — Nombre</h3>
+                <p>Breve descripción del proyecto. Link a demo o GitHub.</p>
+                <span class="tag">Demo</span>
+              </article>
+
+            </div>
+          </section>
+
+          <section id="sobre">
+            <h2>Sobre mí</h2>
+            <p class="muted">Soy un profesional apasionado por la tecnología, con experiencia en desarrollo web, aprendizaje automático y diseño de interfaces. Me especializo en crear soluciones que sean útiles, accesibles y fáciles de mantener.</p>
+
+            <div style="display:flex;gap:10px;margin-top:12px">
+              <a class="btn" href="#contacto">Hablemos</a>
+              <a class="btn ghost" href="#" onclick="downloadResume()">Descargar CV</a>
+            </div>
+          </section>
+
+        </section>
+
+        <section style="margin-top:18px">
+          <h2>Blog / Notas</h2>
+          <div class="projects">
+            <article class="card">
+              <h3>Artículo: Título</h3>
+              <p class="muted">Resumen o extracto breve del artículo con enlace a leer más.</p>
+            </article>
+            <article class="card">
+              <h3>Artículo: Título</h3>
+              <p class="muted">Resumen o extracto breve del artículo con enlace a leer más.</p>
+            </article>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- SIDE BAR -->
+      <aside class="aside">
+        <div class="box">
+          <h2 id="habilidades">Habilidades</h2>
+          <div class="skills-list">
+            <div class="skill"><div>HTML/CSS</div><div style="width:40%"><div class="bar"><i style="width:95%"></i></div></div></div>
+            <div class="skill"><div>JavaScript</div><div style="width:40%"><div class="bar"><i style="width:85%"></i></div></div></div>
+            <div class="skill"><div>Python</div><div style="width:40%"><div class="bar"><i style="width:80%"></i></div></div></div>
+            <div class="skill"><div>Machine Learning</div><div style="width:40%"><div class="bar"><i style="width:70%"></i></div></div></div>
+          </div>
+        </div>
+
+        <div class="box">
+          <h2>Contacto</h2>
+          <p class="muted">¿Tienes un proyecto? Envíame un mensaje:</p>
+          <form id="contacto" onsubmit="sendMessage(event)">
+            <input type="text" id="name" placeholder="Tu nombre" required />
+            <input type="email" id="email" placeholder="Tu correo" required />
+            <textarea id="message" placeholder="Mensaje" required></textarea>
+            <button class="btn" type="submit">Enviar</button>
+          </form>
+        </div>
+
+        <div class="box">
+          <h2>Redes</h2>
+          <p class="muted">Sígueme</p>
+          <div style="display:flex;gap:10px;margin-top:10px">
+            <a class="btn ghost" href="#">GitHub</a>
+            <a class="btn ghost" href="#">LinkedIn</a>
+          </div>
+        </div>
+
+      </aside>
+
+    </main>
+
+    <footer>
+      <p>© <span id="year"></span> Augusto Mori — Hecho con ❤️</p>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').innerText = new Date().getFullYear();
+
+    function sendMessage(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const message = document.getElementById('message').value;
+      const subject = encodeURIComponent('Contacto desde portafolio: ' + name);
+      const body = encodeURIComponent(message + '\n\nDe: ' + name + ' <' + email + '>');
+      window.location.href = `mailto:tu.email@dominio.com?subject=${subject}&body=${body}`;
+    }
+
+    function downloadResume(){
+      alert('Reemplaza esta función para descargar tu CV (enlaza un PDF o genera dinámicamente).');
+    }
+  </script>
+</body>
+</html>
